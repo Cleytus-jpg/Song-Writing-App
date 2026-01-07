@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Song Writing App - Lyric Sorter & Song Creator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🎵 Song Writing App</h1>
+        <p>Your creative companion for sorting lyrics and creating original songs</p>
+    </header>
+
+    <main>
+        <!-- Lyric Sorter Section -->
+        <section class="tool-section" id="lyric-sorter">
+            <h2>📝 Lyric Sorter</h2>
+            <p class="section-description">Organize and sort your lyrics in different ways</p>
+            
+            <div class="input-group">
+                <label for="lyrics-input">Enter your lyrics (one line per line):</label>
+                <textarea id="lyrics-input" rows="10" placeholder="Type or paste your lyrics here...
+Example:
+I've been walking down this road
+Looking for a place to call home
+The sun is setting in the sky
+And I wonder where the time goes by"></textarea>
+            </div>
+
+            <div class="controls">
+                <label for="sort-type">Sort by:</label>
+                <select id="sort-type">
+                    <option value="alphabetical">Alphabetical (A-Z)</option>
+                    <option value="reverse-alphabetical">Reverse Alphabetical (Z-A)</option>
+                    <option value="length-asc">Line Length (Shortest first)</option>
+                    <option value="length-desc">Line Length (Longest first)</option>
+                    <option value="reverse">Reverse Order</option>
+                    <option value="shuffle">Shuffle/Random</option>
+                </select>
+                <button id="sort-btn" class="btn btn-primary">Sort Lyrics</button>
+                <button id="clear-sort-btn" class="btn btn-secondary">Clear</button>
+            </div>
+
+            <div class="output-group">
+                <label>Sorted Lyrics:</label>
+                <div id="sorted-output" class="output-box"></div>
+            </div>
+        </section>
+
+        <!-- Original Song Creator Section -->
+        <section class="tool-section" id="song-creator">
+            <h2>✨ Original Song Creator</h2>
+            <p class="section-description">Create original songs with helpful tools and suggestions</p>
+
+            <div class="creator-grid">
+                <!-- Song Structure Helper -->
+                <div class="creator-subsection">
+                    <h3>Song Structure</h3>
+                    <div class="structure-buttons">
+                        <button class="structure-btn" data-structure="verse">Add Verse</button>
+                        <button class="structure-btn" data-structure="chorus">Add Chorus</button>
+                        <button class="structure-btn" data-structure="bridge">Add Bridge</button>
+                        <button class="structure-btn" data-structure="pre-chorus">Add Pre-Chorus</button>
+                        <button class="structure-btn" data-structure="outro">Add Outro</button>
+                    </div>
+                </div>
+
+                <!-- Rhyme Helper -->
+                <div class="creator-subsection">
+                    <h3>Rhyme Finder</h3>
+                    <input type="text" id="rhyme-input" placeholder="Enter a word to find rhymes">
+                    <button id="find-rhymes-btn" class="btn btn-primary">Find Rhymes</button>
+                    <div id="rhyme-suggestions" class="suggestions-box"></div>
+                </div>
+
+                <!-- Word Bank -->
+                <div class="creator-subsection">
+                    <h3>Inspiration Word Bank</h3>
+                    <div class="word-bank-categories">
+                        <button class="category-btn" data-category="emotions">Emotions</button>
+                        <button class="category-btn" data-category="nature">Nature</button>
+                        <button class="category-btn" data-category="time">Time</button>
+                        <button class="category-btn" data-category="actions">Actions</button>
+                    </div>
+                    <div id="word-bank-display" class="word-bank"></div>
+                </div>
+            </div>
+
+            <!-- Song Workspace -->
+            <div class="workspace">
+                <h3>Your Song</h3>
+                <div class="workspace-controls">
+                    <input type="text" id="song-title" placeholder="Song Title" class="song-title-input">
+                    <button id="clear-song-btn" class="btn btn-secondary">Clear All</button>
+                    <button id="export-song-btn" class="btn btn-primary">Export Song</button>
+                </div>
+                <div id="song-workspace" class="song-content" contenteditable="true" data-placeholder="Start writing your song here or use the tools above...
+
+Click 'Add Verse', 'Add Chorus', etc. to add structure sections.
+Use the Rhyme Finder to discover rhyming words.
+Browse the Word Bank for inspiration."></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Created with ❤️ for songwriters everywhere</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
