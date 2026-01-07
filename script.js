@@ -47,7 +47,12 @@ function sortLyrics() {
             break;
         
         case 'shuffle':
-            sortedLines = [...lines].sort(() => Math.random() - 0.5);
+            // Fisher-Yates shuffle algorithm for true randomization
+            sortedLines = [...lines];
+            for (let i = sortedLines.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [sortedLines[i], sortedLines[j]] = [sortedLines[j], sortedLines[i]];
+            }
             break;
         
         default:
@@ -91,8 +96,7 @@ const rhymeDatabase = {
     'song': ['long', 'strong', 'wrong', 'belong', 'along'],
     'life': ['strife', 'wife', 'knife', 'rife'],
     'world': ['swirled', 'twirled', 'hurled', 'unfurled'],
-    'hope': ['cope', 'rope', 'slope', 'scope'],
-    'pain': ['rain', 'gain', 'main', 'chain', 'train', 'plain']
+    'hope': ['cope', 'rope', 'slope', 'scope']
 };
 
 // Word banks for inspiration
@@ -283,6 +287,14 @@ function insertTextIntoWorkspace(text) {
     songWorkspace.focus();
     
     const selection = window.getSelection();
+    
+    // Check if a valid selection exists
+    if (selection.rangeCount === 0) {
+        // If no selection, append to the end
+        songWorkspace.innerText += text;
+        return;
+    }
+    
     const range = selection.getRangeAt(0);
     range.deleteContents();
     
